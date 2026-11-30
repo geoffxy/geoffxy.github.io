@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Synthesizing Dataset-Specific Indexes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600&amp;display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: #000;
+      font-family: 'Source Sans Pro', sans-serif;
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    main {
+      max-width: 52rem;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    h1,
+    h2 {
+      font-weight: 600;
+    }
+
+    h1 {
+      margin: 0 0 2rem;
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    .authors {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin: 0 0 3rem;
+      padding: 0;
+      list-style: none;
+      text-align: center;
+    }
+
+    .authors li {
+      overflow-wrap: anywhere;
+    }
+
+    .author-name {
+      display: block;
+      font-size: 1.125rem;
+      font-weight: 600;
+    }
+
+    .author-affiliation {
+      display: block;
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-size: 1.5rem;
+      text-align: left;
+    }
+
+    #abstract-heading {
+        margin: 0 0 0.5rem;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    section p {
+      text-align: justify;
+      -webkit-hyphens: auto;
+      hyphens: auto;
+      font-size: 1.1em;
+    }
+
+    a {
+      color: #1d67d6;
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: #7aafff;
+    }
+
+    a:focus-visible {
+      outline: 2px solid #000;
+      outline-offset: 4px;
+    }
+
+    .manuscript {
+      margin-top: 2rem;
+      text-align: left;
+    }
+
+    @media (max-width: 38rem) {
+      main {
+        padding: 2.5rem 1.25rem;
+      }
+
+      .authors {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        margin-bottom: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Synthesizing Dataset-Specific Indexes</h1>
+      <ul class="authors" aria-label="Authors">
+        <li>
+          <span class="author-name">Geoffrey X. Yu</span>
+          <span class="author-affiliation">MIT</span>
+          <a href="mailto:geoffxy@mit.edu">geoffxy@mit.edu</a>
+        </li>
+        <li>
+          <span class="author-name">Ryan Marcus</span>
+          <span class="author-affiliation">University of Pennsylvania</span>
+          <a href="mailto:rcmarcus@seas.upenn.edu">rcmarcus@seas.upenn.edu</a>
+        </li>
+        <li>
+          <span class="author-name">Tim Kraska</span>
+          <span class="author-affiliation">MIT</span>
+          <a href="mailto:kraska@mit.edu">kraska@mit.edu</a>
+        </li>
+      </ul>
+    </header>
+
+    <section aria-labelledby="abstract-heading">
+      <h2 id="abstract-heading">Abstract</h2>
+      <p>
+        A longstanding theme in the design of index data structures is
+        specialization: exploiting properties of the workload, dataset, and
+        operating environment to achieve better performance. However, most
+        existing index structures only specialize within constrained
+        human-defined design spaces (e.g., choosing CDF models in learned
+        indexes, or different trie node sizes in an adaptive radix trie). Recent
+        advances in large language models (LLMs) offer an opportunity to take
+        this specialization to the extreme: can we automatically synthesize an
+        entire index implementation tailored to an individual dataset? We
+        present Syndex: an agentic pipeline that synthesizes and optimizes
+        dataset-specific indexes for lower-bound queries over sorted data.
+        Syndex guarantees the functional correctness of its generated indexes
+        through either a lightweight runtime correctness check with a trusted
+        fallback, or automated formal verification of the synthesized code. Our
+        evaluation on real-world integer and string datasets shows that Syndex
+        indexes achieve speedups over human-designed indexes that use the same
+        or more space.
+      </p>
+    </section>
+
+    <p class="manuscript">
+      <a href="#">Manuscript under preparation</a>
+    </p>
+  </main>
+</body>
+</html>
