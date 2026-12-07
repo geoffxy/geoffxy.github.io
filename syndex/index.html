@@ -20,7 +20,7 @@
     }
 
     main {
-      max-width: 52rem;
+      max-width: 60rem;
       margin: 0 auto;
       padding: 4rem 1.5rem;
     }
@@ -63,6 +63,16 @@
       display: block;
     }
 
+    .overview {
+      margin: 2.5rem 0 0;
+    }
+
+    .overview img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
     h2 {
       margin: 0 0 1rem;
       font-size: 1.5rem;
@@ -99,8 +109,22 @@
     }
 
     .manuscript {
-      margin-top: 2rem;
-      text-align: left;
+      margin: 0 0 2.5rem;
+      text-align: center;
+    }
+
+    .manuscript a {
+      display: inline-block;
+      padding: 0.65rem 1.5rem;
+      border-radius: 5px;
+      background: #466fa8;
+      color: #fff;
+      font-size: 1.125rem;
+      font-weight: 600;
+    }
+
+    .manuscript a:hover {
+      background: #385987;
     }
 
     @media (max-width: 38rem) {
@@ -119,7 +143,7 @@
 <body>
   <main>
     <header>
-      <h1>Synthesizing Dataset-Specific Indexes</h1>
+      <h1>The Case for Synthesizing Dataset-Specific Indexes</h1>
       <ul class="authors" aria-label="Authors">
         <li>
           <span class="author-name">Geoffrey X. Yu</span>
@@ -139,6 +163,10 @@
       </ul>
     </header>
 
+    <p class="manuscript">
+      <a href="/assets/syndex.pdf" target="_blank">Read preprint</a>
+    </p>
+
     <section aria-labelledby="abstract-heading">
       <h2 id="abstract-heading">Abstract</h2>
       <p>
@@ -146,25 +174,26 @@
         specialization: exploiting properties of the workload, dataset, and
         operating environment to achieve better performance. However, most
         existing index structures only specialize within constrained
-        human-defined design spaces (e.g., choosing CDF models in learned
-        indexes, or different trie node sizes in an adaptive radix trie). Recent
+        human-defined design spaces (e.g., fitting CDF models in learned
+        indexes, or selecting node sizes in an adaptive radix tree). Recent
         advances in large language models (LLMs) offer an opportunity to take
         this specialization to the extreme: can we automatically synthesize an
         entire index implementation tailored to an individual dataset? We
-        present Syndex: an agentic pipeline that synthesizes and optimizes
-        dataset-specific indexes for lower-bound queries over sorted data.
-        Syndex guarantees the functional correctness of its generated indexes
-        through either a lightweight runtime correctness check with a trusted
-        fallback, or automated formal verification of the synthesized code. Our
-        evaluation on real-world integer and string datasets shows that Syndex
-        indexes achieve speedups over human-designed indexes that use the same
-        or more space.
+        present Syndex: a system that synthesizes and optimizes dataset-specific
+        read-only indexes for lower-bound queries over sorted data. Syndex
+        guarantees the functional correctness of its generated indexes through
+        either a lightweight runtime correctness check with a trusted fallback,
+        or automated formal verification of the synthesized code. Our evaluation
+        on real-world integer and string datasets shows that Syndex indexes
+        achieve speedups of 1.40x and 1.86x, respectively, over human-designed
+        indexes that use comparable amounts of space.
       </p>
     </section>
 
-    <p class="manuscript">
-      <a href="#">Manuscript under preparation</a>
-    </p>
+    <figure class="overview">
+      <img src="StringsOverview.png" width="2130" height="585"
+           alt="Lower-bound query time versus index size on Wiki, URLs, and Examiner string datasets, comparing Syndex variants with ART, B+ Tree, RSS, and binary search. Syndex generally achieves lower query times at comparable index sizes.">
+    </figure>
   </main>
 </body>
 </html>
